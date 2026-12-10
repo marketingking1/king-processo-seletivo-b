@@ -1045,7 +1045,8 @@ body{
     nivel_conf: "Para esta vaga, precisamos de professores aptos a ensinar também os níveis intermediário e avançado, já que nossa base de mais de 9 mil alunos exige esse perfil.",
     dispo: "Para esta vaga é necessário atender a todas as condições de disponibilidade informadas.",
     mei: "Para esta vaga é necessário ter MEI ou poder abrir um em caso de aprovação.",
-    pc: "Para esta vaga é necessário ter notebook ou computador com webcam para dar as aulas."
+    pc: "Para esta vaga é necessário ter notebook ou computador com webcam para dar as aulas.",
+    idade: "Para esta vaga é necessário ter 18 anos ou mais."
   };
   function encerrar(motivo){
     $("fim-motivo").textContent = MOTIVOS_FIM[motivo] || "";
@@ -1061,7 +1062,8 @@ body{
       const nome = val("i-nome").replace(/\s+/g," ");
       if(nome.length<3 || !nome.includes(" ")) return showErr("e-dados","Digite seu nome e sobrenome.");
       const idade = val("i-idade").replace(/\D/g,"");
-      if(!idade || +idade<16 || +idade>90) return showErr("e-dados","Informe sua idade.");
+      if(!idade || +idade>90) return showErr("e-dados","Informe sua idade.");
+      if(+idade<18){ clearErr("e-dados"); encerrar("idade"); return false; }
       if(!data.nacionalidade) return showErr("e-dados","Selecione sua nacionalidade.");
       const ddd = val("i-ddd").replace(/\D/g,"");
       const num = val("i-num").replace(/\D/g,"");
